@@ -3,10 +3,10 @@ import { cookies } from 'next/headers'
 
 export async function POST() {
   try {
-    const cookieStore = cookies()
+    const cookieStore = await cookies()
     
     // Clear the session cookie
-    cookieStore.delete('auth-session')
+    await cookieStore.delete('auth-session')
     
     return NextResponse.json({ success: true })
   } catch (error) {
