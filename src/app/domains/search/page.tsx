@@ -1,8 +1,5 @@
 import { Metadata } from 'next'
-import { DomainSearchHero } from '@/components/features/domains/DomainSearchHero'
-import { DomainSearchForm } from '@/components/features/domains/DomainSearchForm'
-import { PopularTLDs } from '@/components/features/domains/PopularTLDs'
-import { DomainFeatures } from '@/components/features/domains/DomainFeatures'
+import { DomainSearchManager } from '@/components/features/domains/DomainSearchManager'
 
 export const metadata: Metadata = {
   title: 'Domain Search - Find Your Perfect Domain | OISSite',
@@ -12,11 +9,12 @@ export const metadata: Metadata = {
 
 export default function DomainSearchPage() {
   return (
-    <div className="flex flex-col">
-      <DomainSearchHero />
-      <DomainSearchForm />
-      <PopularTLDs />
-      <DomainFeatures />
+    <div className="flex flex-col min-h-screen">
+      <section className="py-8 lg:py-12">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <DomainSearchManager />
+        </div>
+      </section>
     </div>
   )
 }

@@ -12,6 +12,10 @@
 
 # testing
 /coverage
+/tests/e2e/test-results/
+/tests/e2e/playwright-report/
+/tests/e2e/playwright/.cache/
+/tests/e2e/screenshots/*.png
 
 # next.js
 /.next/

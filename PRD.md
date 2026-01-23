@@ -384,10 +384,10 @@ A comprehensive control panel that provides users with a single interface to man
 **Acceptance Criteria:**
 - Dashboard displays all active services (hosting, domains, email)
 - Real-time status indicators for all services
-- Quick access to most-used features (file manager, database, email)
+- Top 3 actions (file manager, database, email) accessible within ≤ 2 clicks from dashboard
 - Performance metrics and usage statistics
 - Recent activity feed and notifications
-- Responsive design for mobile and desktop
+- Responsive across 375–1440px viewports; CLS < 0.1; verified on latest Chrome/Safari/Firefox/Edge
 
 **Technical Constraints:**
 - Must load within 2 seconds
@@ -407,7 +407,7 @@ A comprehensive control panel that provides users with a single interface to man
 ### Feature 2: Shared Hosting Management
 
 **Description:**
-Complete shared hosting solution with multiple tiers, easy website deployment, and comprehensive management tools.
+Complete shared hosting solution with multiple tiers, automated website deployment, and comprehensive management tools.
 
 **User Stories:**
 - As a small business owner, I want to launch my website quickly so that I can start my online presence
@@ -416,7 +416,7 @@ Complete shared hosting solution with multiple tiers, easy website deployment, a
 
 **Acceptance Criteria:**
 - Three hosting tiers: Basic (1 site), Professional (5 sites), Business (unlimited)
-- One-click WordPress installation
+- Guided CMS installation (one-click style installer)
 - Email account creation and management
 - File manager with drag-and-drop functionality
 - Database management tools
@@ -424,7 +424,7 @@ Complete shared hosting solution with multiple tiers, easy website deployment, a
 - Automated daily backups
 
 **Technical Constraints:**
-- Support for PHP 8.1+ and MySQL 8.0+
+- Runtime and database compatibility requirements documented and satisfied
 - 99.9% uptime guarantee
 - 24/7 server monitoring
 - Automatic security updates
@@ -484,7 +484,7 @@ Virtual Private Server hosting with customizable configurations and full root ac
 
 **Acceptance Criteria:**
 - Multiple VPS configurations (1-8 vCPUs, 1-32GB RAM)
-- One-click OS installation (Ubuntu, CentOS, Debian)
+- Guided OS image installation (Ubuntu, CentOS, Debian)
 - Web-based control panel for VPS management
 - Automatic backups and snapshots
 - Resource monitoring and alerts
@@ -492,7 +492,7 @@ Virtual Private Server hosting with customizable configurations and full root ac
 - SSH key management
 
 **Technical Constraints:**
-- KVM-based virtualization
+- Virtualization layer provided for VPS isolation
 - 99.9% uptime guarantee
 - 1Gbps network connectivity
 - SSD storage with RAID protection
@@ -526,7 +526,7 @@ Scalable cloud hosting with auto-scaling capabilities and advanced features.
 - 99.99% uptime guarantee
 
 **Technical Constraints:**
-- Kubernetes-based orchestration
+- Container orchestration capabilities for scalable workloads
 - Multi-region deployment capability
 - Advanced monitoring and alerting
 - API-driven infrastructure management
@@ -573,6 +573,56 @@ Comprehensive customer support with multiple channels and self-service options.
 
 **Priority Level:** High
 **Effort Estimation:** 2 weeks
+
+### Functional Requirements (FRs)
+
+FR-001: Dashboard – Authenticated users can view a unified dashboard listing all active services (hosting, domains, email) with real-time status indicators.
+- Acceptance Criteria:
+  - Lists services for the signed-in account with last-updated timestamps
+  - Shows at least uptime and current state per service
+  - Page load (95th pct) ≤ 2s on production data
+
+FR-002: File Access – Users can access website files through a web UI to upload, download, rename, and delete files.
+- Acceptance Criteria:
+  - Upload and download files up to 100MB
+  - Server-side validation and conflict handling
+  - Actions are auditable (timestamp, user)
+
+FR-003: Website Deployment – Users can deploy a new website from supported templates via a guided flow.
+- Acceptance Criteria:
+  - Select template, domain, and plan in ≤ 5 steps
+  - Deployment completes within 10 minutes for baseline plans
+  - Deployment progress visible in dashboard
+
+FR-004: Email Accounts – Users can create, list, and delete email accounts for their domains.
+- Acceptance Criteria:
+  - Create mailbox with password policy enforcement
+  - List mailboxes with quota usage
+  - Disable/delete mailbox with confirmation
+
+FR-005: Domain Management – Users can register/transfer domains and manage DNS records (A, AAAA, CNAME, MX, TXT).
+- Acceptance Criteria:
+  - Domain search with availability feedback
+  - DNS changes propagate to provider API and are reflected in UI
+  - WHOIS privacy toggle (if supported by registrar)
+
+FR-006: VPS Provisioning & Scaling – Users can provision a VPS and adjust CPU/RAM within plan limits.
+- Acceptance Criteria:
+  - Provisioning flow captures SSH key and image selection
+  - Scale up/down applies within 15 minutes with minimal downtime
+  - Resource changes reflected in billing
+
+FR-007: Cloud Auto-Scaling – Users can enable auto-scaling for cloud workloads by CPU/memory thresholds.
+- Acceptance Criteria:
+  - Define thresholds and min/max instances
+  - Scaling events logged and visible in dashboard
+  - Health checks prevent thrashing (cool-down period)
+
+FR-008: Support Tickets – Users can create, reply to, and close support tickets with attachments.
+- Acceptance Criteria:
+  - Create ticket with category, severity, and attachments ≤ 10MB each
+  - Email notifications on agent responses
+  - SLA timer visible based on severity
 
 ## 6. Non-Functional Requirements
 
@@ -964,3 +1014,17 @@ With proper execution of this plan, OISSite is positioned to become a leading pl
 
 The 12-month development timeline provides a realistic path to market, with clear milestones and success criteria that will ensure the platform meets user needs while achieving business objectives. Regular monitoring and iteration will ensure continuous improvement and long-term success in the competitive hosting market.
 
+## Appendix A: Traceability Matrix
+
+| Use Case / Story                           | FR IDs         | Success Metrics (Section 8)                   |
+|--------------------------------------------|----------------|-----------------------------------------------|
+| New Website Launch                         | FR-003, FR-002 | LCP/LAT targets; deployment ≤ 10m             |
+| Website Migration                          | FR-002, FR-005 | Uptime 99.9%; transfer success                 |
+| Scaling for Growth                         | FR-006, FR-007 | Auto-scaling SLO; uptime targets               |
+| Unified Dashboard Overview                 | FR-001         | Page load ≤ 2s; status accuracy                |
+| Email Account Management                   | FR-004         | Provisioning success; auditability             |
+| Support Ticket Tracking                    | FR-008         | SLA adherence; response times                  |
+| Domain Registration/Transfer & DNS         | FR-005         | Registrar operations success; DNS change latency|
+| File Management Operations                 | FR-002         | Upload ≤ 100MB; audit trail coverage           |
+| VPS Lifecycle (Provision/Scale)            | FR-006         | Provision ≤ 15m; minimal downtime during scale |
+| Cloud Workload Reliability                 | FR-007         | 99.99% uptime; scaling events logged           |
