@@ -1,8 +1,6 @@
 import { Metadata } from 'next'
-import { DomainTransferHero } from '@/components/features/domains/DomainTransferHero'
-import { DomainTransferForm } from '@/components/features/domains/DomainTransferForm'
-import { DomainTransferBenefits } from '@/components/features/domains/DomainTransferBenefits'
-import { DomainTransferFAQ } from '@/components/features/domains/DomainTransferFAQ'
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
+import { DomainTransferManager } from '@/components/features/domains/DomainTransferManager'
 
 export const metadata: Metadata = {
   title: 'Domain Transfer - Transfer Your Domain to OISSite',
@@ -12,11 +10,14 @@ export const metadata: Metadata = {
 
 export default function DomainTransferPage() {
   return (
-    <div className="flex flex-col">
-      <DomainTransferHero />
-      <DomainTransferForm />
-      <DomainTransferBenefits />
-      <DomainTransferFAQ />
-    </div>
+    <ProtectedRoute>
+      <div className="flex flex-col min-h-screen">
+        <section className="py-8 lg:py-12">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <DomainTransferManager />
+          </div>
+        </section>
+      </div>
+    </ProtectedRoute>
   )
 }

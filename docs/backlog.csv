@@ -1,0 +1,28 @@
+type,id,summary,description,acceptance_criteria,epic
+Epic,EP-001,Unified Service Dashboard,"Authenticated dashboard listing all active services with real-time status and key actions.","", 
+Epic,EP-002,File Management,"Secure file upload, download, and management via web UI.","", 
+Epic,EP-003,Website Deployment,"Guided deployment flow for new websites from templates.","", 
+Epic,EP-004,Email Account Management,"Create, list, and delete mailboxes for managed domains.","", 
+Epic,EP-005,Domain & DNS Management,"Register/transfer domains and manage DNS records.","", 
+Epic,EP-006,VPS Provisioning & Scaling,"Provision VPS with SSH key and scale resources within plan limits.","", 
+Epic,EP-007,Cloud Auto-Scaling,"Configure thresholds for auto-scaling and ensure stability.","", 
+Epic,EP-008,Support Ticketing,"Submit, reply to, and close tickets with attachments and notifications.","", 
+Story,US-001,View Services List,"As an authenticated user, I want to see all my active services so that I can monitor them in one place.","Lists hosting, domains, email; Each item shows status and last-updated; Page load (95th pct) ≤ 2s",EP-001
+Story,US-002,Quick Actions from Dashboard,"As an authenticated user, I want top actions accessible within two clicks so that I can act quickly.","File manager, database, email accessible in ≤ 2 clicks; Navigation verified in UI tests",EP-001
+Story,US-003,Performance & Usage,"As an authenticated user, I want to see key performance metrics so that I can assess health at a glance.","Shows uptime, CPU/RAM (where relevant), bandwidth; Metrics update ≥ every 60s",EP-001
+Story,US-004,Upload/Download Files,"As a user, I want to upload and download website files so that I can manage content without CLI.","Upload ≤ 100MB succeeds; Oversize rejected with message; Downloaded file checksum matches source",EP-002
+Story,US-005,Rename/Delete Files,"As a user, I want to rename and delete files so that I can maintain my site structure.","Rename collisions handled with confirmation or alt name; Delete requires confirmation and updates list",EP-002
+Story,US-006,Audit Trail,"As an auditor, I want file actions logged so that I can track changes.","Log includes user, action, path, timestamp; Admins can retrieve logs",EP-002
+Story,US-007,Template Selection,"As a user, I want to select a site template so that deployment is fast and consistent.","Gallery shows metadata; Selection persisted to review step",EP-003
+Story,US-008,Guided Deployment Flow,"As a user, I want a ≤ 5-step deployment flow so that setup is simple.","Steps: template→domain→plan→review→deploy; Baseline deploy ≤ 10 minutes; Progress visible",EP-003
+Story,US-009,Create Mailbox,"As a user, I want to create email accounts so that my team can use custom addresses.","Password policy enforced; Domain ownership validated",EP-004
+Story,US-010,List & Delete Mailboxes,"As a user, I want to list and remove mailboxes so that I can maintain my domain.","Lists addresses with quota; Delete requires confirmation; List updates ≤ 1 minute",EP-004
+Story,US-011,Domain Search & Register,"As a user, I want to search and register domains so that I can establish my brand.","Real-time availability feedback; Registration result stored; WHOIS privacy option recorded",EP-005
+Story,US-012,Domain Transfer,"As a user, I want to transfer a domain so that all services are centralized.","Transfer status tracked (pending/approved/failed) and displayed",EP-005
+Story,US-013,Manage DNS Records,"As a user, I want to add/edit/remove A, AAAA, CNAME, MX, TXT so that I can configure services.","Provider updates applied; UI reflects changes within expected latency",EP-005
+Story,US-014,Provision VPS,"As a developer, I want to provision a VPS with an SSH key so that I can securely access it.","Image selection (Ubuntu/CentOS/Debian); SSH key required; Provision ≤ 15 minutes",EP-006
+Story,US-015,Scale Resources,"As a developer, I want to scale CPU/RAM so that capacity matches demand.","Scale applies with minimal downtime; Billing and dashboard reflect changes promptly",EP-006
+Story,US-016,Configure Auto-Scaling,"As a user, I want to define CPU/memory thresholds so that my workloads scale automatically.","Min/max instances and thresholds configurable; Scaling events logged and visible",EP-007
+Story,US-017,Anti-Thrashing Controls,"As an operator, I want cool-down periods so that scaling is stable.","Health checks and cool-down prevent oscillation",EP-007
+Story,US-018,Create Ticket + Attachments,"As a user, I want to open a support ticket with severity and attachments so that issues are triaged correctly.","Attachments ≤ 10MB accepted; Ticket ID returned; Confirmation shown",EP-008
+Story,US-019,Reply & Close Ticket,"As a user, I want to reply to and close tickets so that I can complete interactions.","Email notifications sent on responses; SLA timer visible; Closure requires confirmation",EP-008

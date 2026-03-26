@@ -160,6 +160,9 @@ export function Navigation() {
             {isAuthenticated ? (
               <>
                 <Button variant="ghost" asChild>
+                  <Link href="/dashboard">Dashboard</Link>
+                </Button>
+                <Button variant="ghost" asChild>
                   <Link href="/client-portal">
                     <User className="h-4 w-4 mr-2" />
                     {user?.firstname} {user?.lastname}
@@ -227,6 +230,11 @@ export function Navigation() {
                   {isAuthenticated ? (
                     <>
                       <Button variant="ghost" className="w-full justify-start" asChild>
+                        <Link href="/dashboard" onClick={() => setIsOpen(false)}>
+                          Dashboard
+                        </Link>
+                      </Button>
+                      <Button variant="ghost" className="w-full mt-2 justify-start" asChild>
                         <Link href="/client-portal" onClick={() => setIsOpen(false)}>
                           <User className="h-4 w-4 mr-2" />
                           {user?.firstname} {user?.lastname}

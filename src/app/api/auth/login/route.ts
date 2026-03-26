@@ -37,14 +37,14 @@ export async function POST(request: NextRequest) {
       
       if (clientDetails) {
         // Create session cookie
-        const cookieStore = cookies()
+        const cookieStore = await cookies()
         const sessionData = {
           userId: authResult.userid,
           email: email,
           timestamp: Date.now()
         }
         
-        cookieStore.set('auth-session', JSON.stringify(sessionData), {
+        await cookieStore.set('auth-session', JSON.stringify(sessionData), {
           httpOnly: true,
           secure: process.env.NODE_ENV === 'production',
           sameSite: 'lax',

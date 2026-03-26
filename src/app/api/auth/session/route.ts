@@ -4,8 +4,8 @@ import { whmcsClient } from '@/lib/whmcs/client'
 
 export async function GET(request: NextRequest) {
   try {
-    const cookieStore = cookies()
-    const sessionCookie = cookieStore.get('auth-session')
+    const cookieStore = await cookies()
+    const sessionCookie = await cookieStore.get('auth-session')
     
     if (!sessionCookie) {
       return NextResponse.json({ success: false, user: null })
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
       
       if (sessionAge > maxAge) {
         // Session expired, clear cookie
-        cookieStore.delete('auth-session')
+        await cookieStore.delete('auth-session')
         return NextResponse.json({ success: false, user: null })
       }
 
@@ -41,12 +41,12 @@ export async function GET(request: NextRequest) {
         })
       } else {
         // Client not found, clear session
-        cookieStore.delete('auth-session')
+        await cookieStore.delete('auth-session')
         return NextResponse.json({ success: false, user: null })
       }
     } catch (parseError) {
       // Invalid session data, clear cookie
-      cookieStore.delete('auth-session')
+      await cookieStore.delete('auth-session')
       return NextResponse.json({ success: false, user: null })
     }
   } catch (error) {
