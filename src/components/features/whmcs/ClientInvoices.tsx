@@ -47,7 +47,14 @@ export function ClientInvoices({ clientId, onViewInvoice }: ClientInvoicesProps)
         const result = await response.json()
 
         if (result.success) {
-          setInvoices(result.data || [])
+          const invoicesData = result.data || []
+          // Sort by date (latest first)
+          const sortedInvoices = invoicesData.sort((a: Invoice, b: Invoice) => {
+            const dateA = new Date(a.date).getTime()
+            const dateB = new Date(b.date).getTime()
+            return dateB - dateA
+          })
+          setInvoices(sortedInvoices)
         } else {
           setError(result.error || 'Failed to load invoices')
         }

@@ -17,6 +17,7 @@ const navigationItems = [
       { label: 'Shared Hosting', href: '/hosting/shared' },
       { label: 'VPS Hosting', href: '/hosting/vps' },
       { label: 'Cloud Hosting', href: '/hosting/cloud' },
+      { label: 'n8n Hosting', href: '/hosting/n8n' },
     ],
   },
   {
@@ -106,7 +107,7 @@ export function Navigation() {
                           alt="OISSite" 
                           className="h-8 w-auto"
                         />
-                        <span className="text-xl font-bold">OISSite</span>
+                        
                       </Link>
 
           {/* Desktop Navigation */}

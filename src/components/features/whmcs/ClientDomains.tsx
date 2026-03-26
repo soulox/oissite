@@ -22,7 +22,8 @@ interface ClientDomainsProps {
 
 interface Domain {
   id: string
-  domain: string
+  domain?: string
+  domainname?: string
   status: string
   regdate: string
   nextduedate: string
@@ -172,7 +173,9 @@ export function ClientDomains({ clientId }: ClientDomainsProps) {
                   <div className="flex items-center gap-3">
                     {getStatusIcon(domain.status)}
                     <div>
-                      <CardTitle className="text-lg">{domain.domain}</CardTitle>
+                      <CardTitle className="text-lg">
+                        {domain.domain || domain.domainname || 'Unknown Domain'}
+                      </CardTitle>
                       <CardDescription>
                         {domain.registrarname} • Registered {formatDate(domain.regdate)}
                       </CardDescription>

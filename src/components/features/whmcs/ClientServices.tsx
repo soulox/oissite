@@ -47,7 +47,13 @@ export function ClientServices({ clientId }: ClientServicesProps) {
         const result = await response.json()
 
         if (result.success) {
-          setServices(result.data?.products?.product || [])
+          // The API returns data directly as an array
+          const servicesData = result.data || []
+          // Handle both array and nested structure
+          const servicesArray = Array.isArray(servicesData) 
+            ? servicesData 
+            : (servicesData?.products?.product || [])
+          setServices(Array.isArray(servicesArray) ? servicesArray : [])
         } else {
           setError(result.error || 'Failed to load services')
         }

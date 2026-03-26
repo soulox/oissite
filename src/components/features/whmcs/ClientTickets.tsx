@@ -46,7 +46,14 @@ export function ClientTickets({ clientId, onViewTicket }: ClientTicketsProps) {
         const result = await response.json()
 
         if (result.success) {
-          setTickets(result.data || [])
+          const ticketsData = result.data || []
+          // Sort by date (latest first)
+          const sortedTickets = ticketsData.sort((a: Ticket, b: Ticket) => {
+            const dateA = new Date(a.date).getTime()
+            const dateB = new Date(b.date).getTime()
+            return dateB - dateA
+          })
+          setTickets(sortedTickets)
         } else {
           setError(result.error || 'Failed to load tickets')
         }
